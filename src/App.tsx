@@ -3,7 +3,7 @@ import { GreatWallBackdrop } from './components/GreatWallBackdrop';
 import { HeaderBanner } from './components/HeaderBanner';
 import { RegionalLeaderboards } from './components/RegionalLeaderboards';
 import { TotalLeaderboard } from './components/TotalLeaderboard';
-import { INITIAL_TEAMS } from './data/mockLeaderboard';
+import { INITIAL_TEAMS, TOTAL_PARTICIPATING_TEAMS } from './data/mockLeaderboard';
 import { TeamEntry } from './types/leaderboard';
 
 export default function App() {
@@ -70,7 +70,7 @@ export default function App() {
       {/* 顶部双行主标题与对称状态/倒计时栏 */}
       <HeaderBanner
         remainingSeconds={remainingSeconds}
-        totalTeams={teams.length}
+        totalTeams={TOTAL_PARTICIPATING_TEAMS}
       />
 
       {/* 主体两栏结构：左60%总排行榜 + 右40%五大赛区TOP10轮播 */}

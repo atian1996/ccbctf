@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Flame, Trophy, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flame, Trophy } from 'lucide-react';
 import { REGIONS } from '../data/mockLeaderboard';
 import { TeamEntry } from '../types/leaderboard';
 import { CyberFrame, PanelTitleGlyph } from './CyberFrame';
@@ -28,26 +28,6 @@ const slideVariants = {
     x: dir * -40,
   }),
 };
-
-const BeaconTowerIcon: React.FC = () => (
-  <svg
-    viewBox="0 0 22 22"
-    className="h-4 w-4 shrink-0"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <path
-      d="M4 19L6 8H16L18 19H4Z"
-      stroke="#00E5FF"
-      strokeWidth="1.5"
-      fill="rgba(0,229,255,0.12)"
-    />
-    <path d="M5 8V5H8V8H10V5H12V8H14V5H17V8" stroke="#00E5FF" strokeWidth="1.3" />
-    <rect x="9.5" y="12" width="3" height="7" fill="#FF5C00" />
-    <path d="M11 1.5L12.5 3.5H9.5L11 1.5Z" fill="#FF5C00" />
-  </svg>
-);
 
 const RegionalEnergyBar: React.FC<{ solved: number; total: number }> = ({ solved, total }) => {
   const filledSegments =
@@ -150,7 +130,6 @@ export const RegionalLeaderboards: React.FC<RegionalLeaderboardsProps> = ({
       <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-[#00E5FF]/20 bg-gradient-to-r from-[#0A254D]/75 via-[#071836]/45 to-transparent shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <PanelTitleGlyph />
-          <BeaconTowerIcon />
 
           {/* 带光效的 < 当前赛区 > 切换标题 */}
           <div className="flex items-center gap-1.5">
@@ -311,12 +290,6 @@ export const RegionalLeaderboards: React.FC<RegionalLeaderboardsProps> = ({
                       >
                         {team.name}
                       </span>
-                      {team.recentEvent === 'first_blood' && (
-                        <Flame className="h-3 w-3 shrink-0 fill-[#FF5C00] text-[#FF5C00]" />
-                      )}
-                      {team.recentEvent === 'score' && (
-                        <Zap className="h-3 w-3 shrink-0 text-[#00E5FF]" />
-                      )}
                     </div>
                     <div className="text-[11px] text-slate-400 truncate leading-tight">
                       {team.school}

@@ -1,6 +1,7 @@
 import { RegionInfo, TeamEntry } from '../types/leaderboard';
 
 export const TOTAL_CHALLENGES = 45;
+export const TOTAL_PARTICIPATING_TEAMS = 3000;
 
 export const REGIONS: RegionInfo[] = [
   { id: 'north', name: '华北赛区', shortName: '华北', code: 'NC' },
@@ -15,7 +16,7 @@ export const REGION_MAP: Record<string, RegionInfo> = Object.fromEntries(
 );
 
 export const INITIAL_TEAMS: TeamEntry[] = [
-  // 华北赛区 (10支)
+  // 华北赛区 (21支)
   { id: 'n-01', name: 'BlueLotus·长城守卫', school: '清华大学', region: 'north', solved: 42, totalChallenges: 45, score: 4860, firstBloodCount: 3, lastSolveTime: '14:22:08', recentEvent: 'first_blood', lastScoreDelta: 450 },
   { id: 'n-02', name: 'LancetDefense', school: '北京航空航天大学', region: 'north', solved: 39, totalChallenges: 45, score: 4520, firstBloodCount: 2, lastSolveTime: '14:19:41', recentEvent: null },
   { id: 'n-03', name: 'Nepnep·玄武盾', school: '北京邮电大学', region: 'north', solved: 36, totalChallenges: 45, score: 4180, firstBloodCount: 1, lastSolveTime: '14:20:55', recentEvent: 'score', lastScoreDelta: 320 },
@@ -26,8 +27,19 @@ export const INITIAL_TEAMS: TeamEntry[] = [
   { id: 'n-08', name: 'USTB_ShieldOps', school: '北京科技大学', region: 'north', solved: 21, totalChallenges: 45, score: 2490, firstBloodCount: 0, lastSolveTime: '13:34:28', recentEvent: null },
   { id: 'n-09', name: 'BIT_BeaconZero', school: '北京理工大学', region: 'north', solved: 18, totalChallenges: 45, score: 2140, firstBloodCount: 0, lastSolveTime: '13:20:44', recentEvent: null },
   { id: 'n-10', name: 'SDU_Polaris', school: '山东大学', region: 'north', solved: 15, totalChallenges: 45, score: 1790, firstBloodCount: 0, lastSolveTime: '13:10:15', recentEvent: null },
+  { id: 'n-11', name: 'PKU_UnicornDef', school: '北京大学', region: 'north', solved: 29, totalChallenges: 45, score: 3410, firstBloodCount: 0, lastSolveTime: '14:02:14', recentEvent: null },
+  { id: 'n-12', name: 'BJUT_CyberArk', school: '北京工业大学', region: 'north', solved: 25, totalChallenges: 45, score: 2960, firstBloodCount: 0, lastSolveTime: '13:50:19', recentEvent: null },
+  { id: 'n-13', name: 'BJTU_RailShield', school: '北京交通大学', region: 'north', solved: 23, totalChallenges: 45, score: 2710, firstBloodCount: 0, lastSolveTime: '13:41:52', recentEvent: null },
+  { id: 'n-14', name: 'NCUT_NorthGate', school: '北方工业大学', region: 'north', solved: 20, totalChallenges: 45, score: 2360, firstBloodCount: 0, lastSolveTime: '13:29:11', recentEvent: null },
+  { id: 'n-15', name: 'BUCT_ChemGuard', school: '北京化工大学', region: 'north', solved: 17, totalChallenges: 45, score: 2020, firstBloodCount: 0, lastSolveTime: '13:15:30', recentEvent: null },
+  { id: 'n-16', name: 'OUC_OceanSec', school: '中国海洋大学', region: 'north', solved: 16, totalChallenges: 45, score: 1890, firstBloodCount: 0, lastSolveTime: '13:12:44', recentEvent: null },
+  { id: 'n-17', name: 'HEBUT_HebeiWall', school: '河北工业大学', region: 'north', solved: 14, totalChallenges: 45, score: 1650, firstBloodCount: 0, lastSolveTime: '13:01:28', recentEvent: null },
+  { id: 'n-18', name: 'TYUT_TaiyuanSec', school: '太原理工大学', region: 'north', solved: 13, totalChallenges: 45, score: 1540, firstBloodCount: 0, lastSolveTime: '12:56:09', recentEvent: null },
+  { id: 'n-19', name: 'IMU_GrasslandDef', school: '内蒙古大学', region: 'north', solved: 12, totalChallenges: 45, score: 1410, firstBloodCount: 0, lastSolveTime: '12:48:33', recentEvent: null },
+  { id: 'n-20', name: 'CUC_MediaShield', school: '中国传媒大学', region: 'north', solved: 10, totalChallenges: 45, score: 1180, firstBloodCount: 0, lastSolveTime: '12:35:40', recentEvent: null },
+  { id: 'n-21', name: 'NCEPU_GridArmor', school: '华北电力大学', region: 'north', solved: 9, totalChallenges: 45, score: 1050, firstBloodCount: 0, lastSolveTime: '12:22:17', recentEvent: null },
 
-  // 华东赛区 (10支)
+  // 华东赛区 (21支)
   { id: 'e-01', name: 'AAA·星火防线', school: '浙江大学', region: 'east', solved: 41, totalChallenges: 45, score: 4790, firstBloodCount: 2, lastSolveTime: '14:21:30', recentEvent: 'score', lastScoreDelta: 380 },
   { id: 'e-02', name: '0ops·烽燧', school: '上海交通大学', region: 'east', solved: 40, totalChallenges: 45, score: 4610, firstBloodCount: 2, lastSolveTime: '14:18:17', recentEvent: 'first_blood', lastScoreDelta: 420 },
   { id: 'e-03', name: 'FDU_Whitzard', school: '复旦大学', region: 'east', solved: 37, totalChallenges: 45, score: 4240, firstBloodCount: 1, lastSolveTime: '14:16:04', recentEvent: null },
@@ -38,8 +50,19 @@ export const INITIAL_TEAMS: TeamEntry[] = [
   { id: 'e-08', name: 'TJU_PwnGuard', school: '同济大学', region: 'east', solved: 22, totalChallenges: 45, score: 2560, firstBloodCount: 0, lastSolveTime: '13:31:50', recentEvent: null },
   { id: 'e-09', name: 'NUAA_SkyShield', school: '南京航空航天大学', region: 'east', solved: 19, totalChallenges: 45, score: 2220, firstBloodCount: 0, lastSolveTime: '13:18:09', recentEvent: null },
   { id: 'e-10', name: 'XMU_DeepSea', school: '厦门大学', region: 'east', solved: 16, totalChallenges: 45, score: 1850, firstBloodCount: 0, lastSolveTime: '13:06:54', recentEvent: null },
+  { id: 'e-11', name: 'NJUST_ZijingDef', school: '南京理工大学', region: 'east', solved: 29, totalChallenges: 45, score: 3360, firstBloodCount: 0, lastSolveTime: '13:56:41', recentEvent: null },
+  { id: 'e-12', name: 'ECNU_CipherWall', school: '华东师范大学', region: 'east', solved: 25, totalChallenges: 45, score: 2920, firstBloodCount: 0, lastSolveTime: '13:43:12', recentEvent: null },
+  { id: 'e-13', name: 'NJUPT_X1cT34m', school: '南京邮电大学', region: 'east', solved: 24, totalChallenges: 45, score: 2840, firstBloodCount: 0, lastSolveTime: '13:39:05', recentEvent: null },
+  { id: 'e-14', name: 'HFUT_AnhuiGuard', school: '合肥工业大学', region: 'east', solved: 21, totalChallenges: 45, score: 2430, firstBloodCount: 0, lastSolveTime: '13:25:18', recentEvent: null },
+  { id: 'e-15', name: 'SHU_MatrixDef', school: '上海大学', region: 'east', solved: 18, totalChallenges: 45, score: 2110, firstBloodCount: 0, lastSolveTime: '13:16:22', recentEvent: null },
+  { id: 'e-16', name: 'FZU_ROIS_Sec', school: '福州大学', region: 'east', solved: 17, totalChallenges: 45, score: 1970, firstBloodCount: 0, lastSolveTime: '13:09:47', recentEvent: null },
+  { id: 'e-17', name: 'SUDA_GusuShield', school: '苏州大学', region: 'east', solved: 15, totalChallenges: 45, score: 1760, firstBloodCount: 0, lastSolveTime: '12:59:11', recentEvent: null },
+  { id: 'e-18', name: 'ZJUT_WestLake', school: '浙江工业大学', region: 'east', solved: 14, totalChallenges: 45, score: 1620, firstBloodCount: 0, lastSolveTime: '12:52:38', recentEvent: null },
+  { id: 'e-19', name: 'NBU_PortSentinel', school: '宁波大学', region: 'east', solved: 12, totalChallenges: 45, score: 1390, firstBloodCount: 0, lastSolveTime: '12:41:05', recentEvent: null },
+  { id: 'e-20', name: 'AHU_HefeiCore', school: '安徽大学', region: 'east', solved: 11, totalChallenges: 45, score: 1260, firstBloodCount: 0, lastSolveTime: '12:31:49', recentEvent: null },
+  { id: 'e-21', name: 'ECUST_LabSec', school: '华东理工大学', region: 'east', solved: 9, totalChallenges: 45, score: 1030, firstBloodCount: 0, lastSolveTime: '12:19:14', recentEvent: null },
 
-  // 华南赛区 (10支)
+  // 华南赛区 (21支)
   { id: 's-01', name: 'SYSU_Kap0k', school: '中山大学', region: 'south', solved: 38, totalChallenges: 45, score: 4470, firstBloodCount: 1, lastSolveTime: '14:21:03', recentEvent: 'score', lastScoreDelta: 350 },
   { id: 's-02', name: 'SCUT_RedBud', school: '华南理工大学', region: 'south', solved: 35, totalChallenges: 45, score: 4120, firstBloodCount: 1, lastSolveTime: '14:15:29', recentEvent: null },
   { id: 's-03', name: 'SUSTech_Aurora', school: '南方科技大学', region: 'south', solved: 32, totalChallenges: 45, score: 3780, firstBloodCount: 0, lastSolveTime: '14:07:16', recentEvent: null },
@@ -50,8 +73,19 @@ export const INITIAL_TEAMS: TeamEntry[] = [
   { id: 's-08', name: 'HNU_HainanWall', school: '海南大学', region: 'south', solved: 17, totalChallenges: 45, score: 2050, firstBloodCount: 0, lastSolveTime: '13:14:22', recentEvent: null },
   { id: 's-09', name: 'GZHU_FangBinxing', school: '广州大学', region: 'south', solved: 15, totalChallenges: 45, score: 1710, firstBloodCount: 0, lastSolveTime: '13:02:11', recentEvent: null },
   { id: 's-10', name: 'GXU_CipherCore', school: '广西大学', region: 'south', solved: 12, totalChallenges: 45, score: 1380, firstBloodCount: 0, lastSolveTime: '12:51:39', recentEvent: null },
+  { id: 's-11', name: 'HIT_SZ_Lilac', school: '哈尔滨工业大学(深圳)', region: 'south', solved: 33, totalChallenges: 45, score: 3860, firstBloodCount: 0, lastSolveTime: '14:10:05', recentEvent: null },
+  { id: 's-12', name: 'SCNU_SouthNet', school: '华南师范大学', region: 'south', solved: 25, totalChallenges: 45, score: 2890, firstBloodCount: 0, lastSolveTime: '13:44:27', recentEvent: null },
+  { id: 's-13', name: 'SCAU_GreenShield', school: '华南农业大学', region: 'south', solved: 22, totalChallenges: 45, score: 2540, firstBloodCount: 0, lastSolveTime: '13:32:14', recentEvent: null },
+  { id: 's-14', name: 'DGUT_BayDefense', school: '东莞理工学院', region: 'south', solved: 19, totalChallenges: 45, score: 2190, firstBloodCount: 0, lastSolveTime: '13:20:03', recentEvent: null },
+  { id: 's-15', name: 'STU_ChaoShanSec', school: '汕头大学', region: 'south', solved: 16, totalChallenges: 45, score: 1840, firstBloodCount: 0, lastSolveTime: '13:07:51', recentEvent: null },
+  { id: 's-16', name: 'GDOU_BlueHarbor', school: '广东海洋大学', region: 'south', solved: 14, totalChallenges: 45, score: 1610, firstBloodCount: 0, lastSolveTime: '12:57:40', recentEvent: null },
+  { id: 's-17', name: 'FOSU_FoshanGuard', school: '佛山大学', region: 'south', solved: 13, totalChallenges: 45, score: 1490, firstBloodCount: 0, lastSolveTime: '12:49:16', recentEvent: null },
+  { id: 's-18', name: 'SZTU_TechWall', school: '深圳技术大学', region: 'south', solved: 11, totalChallenges: 45, score: 1280, firstBloodCount: 0, lastSolveTime: '12:38:29', recentEvent: null },
+  { id: 's-19', name: 'GLUT_KarstArmor', school: '桂林理工大学', region: 'south', solved: 10, totalChallenges: 45, score: 1150, firstBloodCount: 0, lastSolveTime: '12:28:12', recentEvent: null },
+  { id: 's-20', name: 'GDUFS_LingnanSec', school: '广东外语外贸大学', region: 'south', solved: 9, totalChallenges: 45, score: 1010, firstBloodCount: 0, lastSolveTime: '12:18:45', recentEvent: null },
+  { id: 's-21', name: 'WYU_QiaoxiangDef', school: '五邑大学', region: 'south', solved: 8, totalChallenges: 45, score: 920, firstBloodCount: 0, lastSolveTime: '12:10:08', recentEvent: null },
 
-  // 华中赛区 (10支)
+  // 华中赛区 (21支)
   { id: 'c-01', name: 'WHU_L3H_Sec', school: '武汉大学', region: 'central', solved: 38, totalChallenges: 45, score: 4380, firstBloodCount: 1, lastSolveTime: '14:20:11', recentEvent: null },
   { id: 'c-02', name: 'HUST_DianGuard', school: '华中科技大学', region: 'central', solved: 35, totalChallenges: 45, score: 4050, firstBloodCount: 1, lastSolveTime: '14:13:45', recentEvent: 'score', lastScoreDelta: 300 },
   { id: 'c-03', name: 'CSU_PolarShield', school: '中南大学', region: 'central', solved: 30, totalChallenges: 45, score: 3520, firstBloodCount: 0, lastSolveTime: '14:03:58', recentEvent: null },
@@ -62,8 +96,19 @@ export const INITIAL_TEAMS: TeamEntry[] = [
   { id: 'c-08', name: 'XTU_ZeroTrust', school: '湘潭大学', region: 'central', solved: 15, totalChallenges: 45, score: 1740, firstBloodCount: 0, lastSolveTime: '13:08:31', recentEvent: null },
   { id: 'c-09', name: 'CCNU_NetMatrix', school: '华中师范大学', region: 'central', solved: 13, totalChallenges: 45, score: 1420, firstBloodCount: 0, lastSolveTime: '12:55:19', recentEvent: null },
   { id: 'c-10', name: 'HAU_IronBastion', school: '河南工业大学', region: 'central', solved: 11, totalChallenges: 45, score: 1290, firstBloodCount: 0, lastSolveTime: '12:44:07', recentEvent: null },
+  { id: 'c-11', name: 'CUG_GeoSentinel', school: '中国地质大学(武汉)', region: 'central', solved: 26, totalChallenges: 45, score: 3010, firstBloodCount: 0, lastSolveTime: '13:48:22', recentEvent: null },
+  { id: 'c-12', name: 'CSUST_StarDef', school: '长沙理工大学', region: 'central', solved: 23, totalChallenges: 45, score: 2640, firstBloodCount: 0, lastSolveTime: '13:36:15', recentEvent: null },
+  { id: 'c-13', name: 'HBUT_YangtzeWall', school: '湖北工业大学', region: 'central', solved: 20, totalChallenges: 45, score: 2320, firstBloodCount: 0, lastSolveTime: '13:24:08', recentEvent: null },
+  { id: 'c-14', name: 'HENU_KaifengSec', school: '河南大学', region: 'central', solved: 19, totalChallenges: 45, score: 2170, firstBloodCount: 0, lastSolveTime: '13:19:41', recentEvent: null },
+  { id: 'c-15', name: 'JXNU_PoyangGuard', school: '江西师范大学', region: 'central', solved: 16, totalChallenges: 45, score: 1870, firstBloodCount: 0, lastSolveTime: '13:05:52', recentEvent: null },
+  { id: 'c-16', name: 'WUST_SteelShield', school: '武汉科技大学', region: 'central', solved: 14, totalChallenges: 45, score: 1590, firstBloodCount: 0, lastSolveTime: '12:53:27', recentEvent: null },
+  { id: 'c-17', name: 'HUNNU_OrangeIsle', school: '湖南师范大学', region: 'central', solved: 12, totalChallenges: 45, score: 1360, firstBloodCount: 0, lastSolveTime: '12:42:19', recentEvent: null },
+  { id: 'c-18', name: 'ZUEL_FinGuard', school: '中南财经政法大学', region: 'central', solved: 10, totalChallenges: 45, score: 1190, firstBloodCount: 0, lastSolveTime: '12:33:04', recentEvent: null },
+  { id: 'c-19', name: 'ECJTU_RailSec', school: '华东交通大学', region: 'central', solved: 9, totalChallenges: 45, score: 1080, firstBloodCount: 0, lastSolveTime: '12:25:33', recentEvent: null },
+  { id: 'c-20', name: 'ZZULI_LightWall', school: '郑州轻工业大学', region: 'central', solved: 8, totalChallenges: 45, score: 960, firstBloodCount: 0, lastSolveTime: '12:14:49', recentEvent: null },
+  { id: 'c-21', name: 'HUBU_ChuShield', school: '湖北大学', region: 'central', solved: 7, totalChallenges: 45, score: 850, firstBloodCount: 0, lastSolveTime: '12:06:11', recentEvent: null },
 
-  // 西部赛区 (10支)
+  // 西部赛区 (21支)
   { id: 'w-01', name: 'XDU_L_Team', school: '西安电子科技大学', region: 'west', solved: 38, totalChallenges: 45, score: 4410, firstBloodCount: 1, lastSolveTime: '14:19:50', recentEvent: 'first_blood', lastScoreDelta: 400 },
   { id: 'w-02', name: 'UESTC_CNSS', school: '电子科技大学', region: 'west', solved: 35, totalChallenges: 45, score: 4090, firstBloodCount: 0, lastSolveTime: '14:14:12', recentEvent: null },
   { id: 'w-03', name: 'XJTU_Aegis', school: '西安交通大学', region: 'west', solved: 32, totalChallenges: 45, score: 3740, firstBloodCount: 0, lastSolveTime: '14:06:09', recentEvent: null },
@@ -74,4 +119,15 @@ export const INITIAL_TEAMS: TeamEntry[] = [
   { id: 'w-08', name: 'LZU_HexiWatch', school: '兰州大学', region: 'west', solved: 17, totalChallenges: 45, score: 1980, firstBloodCount: 0, lastSolveTime: '13:11:25', recentEvent: null },
   { id: 'w-09', name: 'YNU_YunShield', school: '云南大学', region: 'west', solved: 14, totalChallenges: 45, score: 1640, firstBloodCount: 0, lastSolveTime: '12:58:02', recentEvent: null },
   { id: 'w-10', name: 'XJU_SilkBeacon', school: '新疆大学', region: 'west', solved: 11, totalChallenges: 45, score: 1320, firstBloodCount: 0, lastSolveTime: '12:47:18', recentEvent: null },
+  { id: 'w-11', name: 'SWJTU_RailArmor', school: '西南交通大学', region: 'west', solved: 27, totalChallenges: 45, score: 3120, firstBloodCount: 0, lastSolveTime: '13:51:04', recentEvent: null },
+  { id: 'w-12', name: 'NWU_ChanganDef', school: '西北大学', region: 'west', solved: 24, totalChallenges: 45, score: 2770, firstBloodCount: 0, lastSolveTime: '13:37:42', recentEvent: null },
+  { id: 'w-13', name: 'CUIT_ChengduSec', school: '成都信息工程大学', region: 'west', solved: 22, totalChallenges: 45, score: 2510, firstBloodCount: 0, lastSolveTime: '13:28:19', recentEvent: null },
+  { id: 'w-14', name: 'SWU_BeibeiGuard', school: '西南大学', region: 'west', solved: 19, totalChallenges: 45, score: 2210, firstBloodCount: 0, lastSolveTime: '13:17:55', recentEvent: null },
+  { id: 'w-15', name: 'CHD_SilkRoadWall', school: '长安大学', region: 'west', solved: 16, totalChallenges: 45, score: 1880, firstBloodCount: 0, lastSolveTime: '13:04:36', recentEvent: null },
+  { id: 'w-16', name: 'KUST_KunmingCore', school: '昆明理工大学', region: 'west', solved: 15, totalChallenges: 45, score: 1720, firstBloodCount: 0, lastSolveTime: '12:54:12', recentEvent: null },
+  { id: 'w-17', name: 'GZU_GuizhouSec', school: '贵州大学', region: 'west', solved: 13, totalChallenges: 45, score: 1480, firstBloodCount: 0, lastSolveTime: '12:43:29', recentEvent: null },
+  { id: 'w-18', name: 'NXU_HelanShield', school: '宁夏大学', region: 'west', solved: 12, totalChallenges: 45, score: 1350, firstBloodCount: 0, lastSolveTime: '12:36:10', recentEvent: null },
+  { id: 'w-19', name: 'QHU_PlateauWatch', school: '青海大学', region: 'west', solved: 10, totalChallenges: 45, score: 1120, firstBloodCount: 0, lastSolveTime: '12:24:48', recentEvent: null },
+  { id: 'w-20', name: 'SWUST_Mianyang', school: '西南科技大学', region: 'west', solved: 9, totalChallenges: 45, score: 990, firstBloodCount: 0, lastSolveTime: '12:15:31', recentEvent: null },
+  { id: 'w-21', name: 'XAUT_QinArmor', school: '西安理工大学', region: 'west', solved: 7, totalChallenges: 45, score: 810, firstBloodCount: 0, lastSolveTime: '12:04:19', recentEvent: null },
 ];

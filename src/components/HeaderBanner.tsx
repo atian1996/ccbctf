@@ -127,7 +127,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
               <div className="leading-tight">
                 <div className="text-[11px] text-slate-400">比赛状态</div>
                 <div className="mt-0.5 text-sm font-bold text-[#00FF88] tracking-wide whitespace-nowrap">
-                  激战中
+                  进行中
                 </div>
               </div>
             </div>

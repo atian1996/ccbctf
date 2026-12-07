@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Flame, Trophy, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flame, Trophy } from 'lucide-react';
 import { REGION_MAP } from '../data/mockLeaderboard';
 import { TeamEntry } from '../types/leaderboard';
 import { CyberFrame, PanelTitleGlyph } from './CyberFrame';
@@ -12,6 +12,7 @@ interface TotalLeaderboardProps {
 }
 
 const PAGE_SIZE = 10;
+const TOP_LIMIT = 100;
 const PROGRESS_SEGMENTS = 16;
 
 const EnergyProgressBar: React.FC<{ solved: number; total: number }> = ({ solved, total }) => {
@@ -66,21 +67,23 @@ export const TotalLeaderboard: React.FC<TotalLeaderboardProps> = ({
   const [currentPage, setCurrentPage] = useState(0);
   const [progressKey, setProgressKey] = useState(0);
 
-  const sortedTeams = useMemo(() => {
-    return [...teams].sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      if (b.solved !== a.solved) return b.solved - a.solved;
-      return a.lastSolveTime.localeCompare(b.lastSolveTime);
-    });
+  const topHundredTeams = useMemo(() => {
+    return [...teams]
+      .sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.solved !== a.solved) return b.solved - a.solved;
+        return a.lastSolveTime.localeCompare(b.lastSolveTime);
+      })
+      .slice(0, TOP_LIMIT);
   }, [teams]);
 
   const rankLookup = useMemo(() => {
     const map = new Map<string, number>();
-    sortedTeams.forEach((team, idx) => map.set(team.id, idx + 1));
+    topHundredTeams.forEach((team, idx) => map.set(team.id, idx + 1));
     return map;
-  }, [sortedTeams]);
+  }, [topHundredTeams]);
 
-  const totalPages = Math.max(1, Math.ceil(sortedTeams.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(topHundredTeams.length / PAGE_SIZE));
 
   useEffect(() => {
     if (currentPage >= totalPages) {
@@ -105,7 +108,7 @@ export const TotalLeaderboard: React.FC<TotalLeaderboardProps> = ({
     setProgressKey((k) => k + 1);
   };
 
-  const pageTeams = sortedTeams.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const pageTeams = topHundredTeams.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
 
   return (
     <CyberFrame className="h-full min-h-0" contentClassName="overflow-hidden">
@@ -117,7 +120,7 @@ export const TotalLeaderboard: React.FC<TotalLeaderboardProps> = ({
             总排行榜
           </h3>
           <span className="font-tech text-[11px] tracking-widest text-[#00E5FF]/75 uppercase whitespace-nowrap">
-            Overall Ranking
+            Overall Ranking · TOP {TOP_LIMIT}
           </span>
         </div>
 
@@ -224,7 +227,7 @@ export const TotalLeaderboard: React.FC<TotalLeaderboardProps> = ({
                     )}
                   </div>
 
-                  {/* 战队名称 + 高校/赛区 + 一血/近期得分标记 */}
+                  {/* 战队名称 + 高校/赛区 */}
                   <div className="min-w-0 flex flex-col justify-center">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
@@ -234,18 +237,6 @@ export const TotalLeaderboard: React.FC<TotalLeaderboardProps> = ({
                       >
                         {team.name}
                       </span>
-                      {team.recentEvent === 'first_blood' && (
-                        <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#FF5C00] whitespace-nowrap shrink-0">
-                          <Flame className="h-3 w-3 fill-[#FF5C00]" />
-                          一血 +{team.lastScoreDelta ?? 400}
-                        </span>
-                      )}
-                      {team.recentEvent === 'score' && (
-                        <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#00E5FF] whitespace-nowrap shrink-0">
-                          <Zap className="h-3 w-3" />
-                          +{team.lastScoreDelta ?? 300}
-                        </span>
-                      )}
                     </div>
                     <div className="flex items-center gap-1.5 text-[11px] text-slate-400 truncate leading-tight">
                       <span className="truncate">{team.school}</span>
@@ -286,11 +277,13 @@ export const TotalLeaderboard: React.FC<TotalLeaderboardProps> = ({
           <span>
             当前显示第{' '}
             <span className="font-tech text-[#00E5FF]">
-              {sortedTeams.length === 0 ? 0 : currentPage * PAGE_SIZE + 1}–
-              {Math.min((currentPage + 1) * PAGE_SIZE, sortedTeams.length)}
+              {topHundredTeams.length === 0 ? 0 : currentPage * PAGE_SIZE + 1}–
+              {Math.min((currentPage + 1) * PAGE_SIZE, topHundredTeams.length)}
             </span>{' '}
             名
           </span>
+          <span className="text-slate-500" aria-hidden="true">·</span>
+          <span className="text-slate-400">总榜展示 TOP {TOP_LIMIT}</span>
         </div>
 
         <div className="flex items-center gap-1.5">
