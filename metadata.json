@@ -1,0 +1,6 @@
+{
+  "name": "长城杯网数智安全大赛实时排行榜",
+  "description": "第二十届全国大学生信息安全竞赛(创新实践能力赛)暨第四届“长城杯”网数智安全大赛(防护赛)实时态势排行榜",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
