@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GreatWallBackdrop } from './components/GreatWallBackdrop';
-import { HeaderBanner } from './components/HeaderBanner';
+import { DashboardViewMode, HeaderBanner } from './components/HeaderBanner';
 import { RegionalLeaderboards } from './components/RegionalLeaderboards';
 import { TotalLeaderboard } from './components/TotalLeaderboard';
 import { INITIAL_TEAMS, TOTAL_PARTICIPATING_TEAMS } from './data/mockLeaderboard';
@@ -9,6 +9,7 @@ import { TeamEntry } from './types/leaderboard';
 export default function App() {
   const [teams, setTeams] = useState<TeamEntry[]>(INITIAL_TEAMS);
   const [remainingSeconds, setRemainingSeconds] = useState<number>(2 * 3600 + 47 * 60 + 18);
+  const [activeView, setActiveView] = useState<DashboardViewMode>('leaderboard');
   const isAutoScrolling = true;
 
   // 赛事倒计时每秒递减
@@ -62,37 +63,55 @@ export default function App() {
     return () => window.clearInterval(pulseTimer);
   }, [isAutoScrolling, triggerScorePulse]);
 
-  return (
-    <div className="relative flex min-h-screen lg:h-screen lg:overflow-hidden flex-col justify-between bg-[#060E1C] text-slate-100">
-      {/* 全息长城与星空赛博底纹 */}
-      <GreatWallBackdrop />
+  const handleToggleView = useCallback(() => {
+    setActiveView((prev) => (prev === 'leaderboard' ? 'battlefield' : 'leaderboard'));
+  }, []);
 
-      {/* 顶部双行主标题与对称状态/倒计时栏 */}
+  return (
+    <div className="relative flex min-h-screen lg:h-screen lg:overflow-hidden flex-col justify-between bg-[#020A1E] text-slate-100">
+      {/* 全息长城与星空赛博底纹 */}
+      {activeView === 'leaderboard' && <GreatWallBackdrop />}
+
+      {/* 顶部双行主标题与对称状态/倒计时栏（含右上角正方形视图切换按钮） */}
       <HeaderBanner
         remainingSeconds={remainingSeconds}
         totalTeams={TOTAL_PARTICIPATING_TEAMS}
+        activeView={activeView}
+        onToggleView={handleToggleView}
       />
 
-      {/* 主体两栏结构：左60%总排行榜 + 右40%五大赛区TOP10轮播 */}
-      <main className="relative z-10 flex-1 min-h-0 w-full px-4 py-1.5 pb-3 lg:px-6">
-        <div className="grid h-full min-h-0 grid-cols-1 gap-3 lg:grid-cols-[60fr_40fr] xl:gap-4">
-          <section aria-label="总排行榜" className="min-h-[540px] lg:min-h-0 h-full">
-            <TotalLeaderboard
-              teams={teams}
-              isAutoScrolling={isAutoScrolling}
-              pageIntervalMs={10000}
-            />
-          </section>
+      {activeView === 'leaderboard' ? (
+        /* 主体两栏结构：左60%总排行榜 + 右40%五大赛区TOP10轮播 */
+        <main className="relative z-10 flex-1 min-h-0 w-full px-4 py-1.5 pb-3 lg:px-6">
+          <div className="grid h-full min-h-0 grid-cols-1 gap-3 lg:grid-cols-[60fr_40fr] xl:gap-4">
+            <section aria-label="总排行榜" className="min-h-[540px] lg:min-h-0 h-full">
+              <TotalLeaderboard
+                teams={teams}
+                isAutoScrolling={isAutoScrolling}
+                pageIntervalMs={10000}
+              />
+            </section>
 
-          <section aria-label="分赛区TOP10排行榜" className="min-h-[540px] lg:min-h-0 h-full">
-            <RegionalLeaderboards
-              teams={teams}
-              isAutoScrolling={isAutoScrolling}
-              pageIntervalMs={10000}
-            />
-          </section>
-        </div>
-      </main>
+            <section aria-label="分赛区TOP10排行榜" className="min-h-[540px] lg:min-h-0 h-full">
+              <RegionalLeaderboards
+                teams={teams}
+                isAutoScrolling={isAutoScrolling}
+                pageIntervalMs={10000}
+              />
+            </section>
+          </div>
+        </main>
+      ) : (
+        /* 全景态势视图：顶部使用前端代码实现的标题栏，下方直接展示静态设计图 */
+        <main className="relative z-10 flex-1 min-h-0 w-full overflow-hidden bg-[#020A1E]">
+          <img
+            src="/assets/aistudio/130863cc74525377496018c37263ead0_9af988d5.png"
+            alt="赛场全景攻防态势大屏"
+            className="h-[108.7%] w-full object-fill -translate-y-[8%] select-none pointer-events-none"
+          />
+        </main>
+      )}
     </div>
   );
 }
+

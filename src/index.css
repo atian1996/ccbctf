@@ -3,18 +3,19 @@
 
 @layer base {
   :root {
-    --bg-deep: #030916;
-    --bg-mid: #07152D;
-    --cyan-core: #00E5FF;
-    --orange-accent: #FF5C00;
-    --green-energy: #00FF66;
-    --gold-rank: #FFD166;
+    --bg-deep: #020A1E;
+    --bg-mid: #061D4A;
+    --azure-core: #1E90FF;
+    --azure-bright: #38B6FF;
+    --orange-accent: #FF6A1A;
+    --green-energy: #10F278;
+    --gold-rank: #FFB020;
   }
 
   html,
   body {
-    background: radial-gradient(circle at 50% 42%, #0A1D3D 0%, #051024 48%, #030916 100%);
-    color: #E6F4FF;
+    background: radial-gradient(circle at 50% 62%, #0A2A66 0%, #041336 48%, #020A1E 100%);
+    color: #EAF4FF;
     font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
@@ -33,34 +34,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 八边形倒角切角容器 */
+/* 科技切角容器 */
 .chamfer-box {
   clip-path: polygon(
-    14px 0%,
-    calc(100% - 14px) 0%,
-    100% 14px,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    14px 100%,
-    0% calc(100% - 14px),
-    0% 14px
+    12px 0%,
+    calc(100% - 12px) 0%,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0% calc(100% - 12px),
+    0% 12px
   );
 }
 
 .chamfer-box-sm {
-  clip-path: polygon(
-    9px 0%,
-    calc(100% - 9px) 0%,
-    100% 9px,
-    100% calc(100% - 9px),
-    calc(100% - 9px) 100%,
-    9px 100%,
-    0% calc(100% - 9px),
-    0% 9px
-  );
-}
-
-.chamfer-octagon {
   clip-path: polygon(
     8px 0%,
     calc(100% - 8px) 0%,
@@ -73,50 +61,62 @@
   );
 }
 
-/* 标题高亮光效 */
+.chamfer-octagon {
+  clip-path: polygon(
+    7px 0%,
+    calc(100% - 7px) 0%,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0% calc(100% - 7px),
+    0% 7px
+  );
+}
 
+/* 标题高亮光效 */
 .title-glow-white {
-  text-shadow: 0 0 18px rgba(0, 229, 255, 0.38), 0 2px 6px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 0 18px rgba(45, 156, 255, 0.5), 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
 .title-glow-cyan {
-  text-shadow: 0 0 12px rgba(0, 229, 255, 0.45), 0 1px 4px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 0 14px rgba(56, 182, 255, 0.55), 0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
-/* 边框角标微弱呼吸发光 */
+/* 边框钴蓝呼吸发光 */
 @keyframes cyan-breathe {
   0%, 100% {
-    filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.25));
+    filter: drop-shadow(0 0 6px rgba(30, 144, 255, 0.25));
   }
   50% {
-    filter: drop-shadow(0 0 9px rgba(0, 229, 255, 0.55));
+    filter: drop-shadow(0 0 14px rgba(56, 182, 255, 0.5));
   }
 }
 
 .animate-cyan-breathe {
-  animation: cyan-breathe 4s ease-in-out infinite;
+  animation: cyan-breathe 4.2s ease-in-out infinite;
 }
 
-/* 近期得分或一血行闪烁动画 */
+/* 近期得分或一血行微弱呼吸高亮 */
 @keyframes row-flash-cyan {
   0%, 100% {
-    background-color: rgba(0, 229, 255, 0.05);
-    box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.08);
+    background-color: rgba(30, 144, 255, 0.08);
+    box-shadow: inset 0 0 14px rgba(56, 182, 255, 0.14);
   }
   50% {
-    background-color: rgba(0, 229, 255, 0.14);
-    box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.22);
+    background-color: rgba(30, 144, 255, 0.2);
+    box-shadow: inset 0 0 22px rgba(56, 182, 255, 0.28);
   }
 }
 
 @keyframes row-flash-orange {
   0%, 100% {
-    background-color: rgba(255, 92, 0, 0.06);
-    box-shadow: inset 0 0 12px rgba(255, 92, 0, 0.14);
+    background-color: rgba(255, 106, 26, 0.08);
+    box-shadow: inset 0 0 14px rgba(255, 106, 26, 0.16);
   }
   50% {
-    background-color: rgba(255, 92, 0, 0.18);
-    box-shadow: inset 0 0 22px rgba(255, 92, 0, 0.32);
+    background-color: rgba(255, 106, 26, 0.18);
+    box-shadow: inset 0 0 24px rgba(255, 106, 26, 0.32);
   }
 }
 
@@ -125,7 +125,7 @@
 }
 
 .animate-row-orange {
-  animation: row-flash-orange 2s ease-in-out infinite;
+  animation: row-flash-orange 2.2s ease-in-out infinite;
 }
 
 /* 进度条内部从左向右流动光影 */
@@ -159,14 +159,6 @@
 
 .animate-tab-sweep {
   animation: tab-sweep 2.4s ease-in-out infinite;
-}
-
-/* 细微扫描线网格 */
-.cyber-grid-bg {
-  background-image:
-    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 @media (prefers-reduced-motion: reduce) {
